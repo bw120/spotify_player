@@ -8,7 +8,7 @@ import styles from './Player.styles';
 const Player = () => {
   const { playbackState } = usePlayerContext()
   const { container } = styles;
-  console.log('playbackState', playbackState);
+
   return (<>
     {(playbackState?.item?.name) ? <PlayBackControl /> : <Stack sx={container}><h2>Nothing is currently playing.</h2></Stack>}
     {<VolumeControl />}

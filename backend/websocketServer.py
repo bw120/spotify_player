@@ -22,7 +22,7 @@ async def broadcast(message):
         # reset session_start_time on each broadcast
         session_start_time = datetime.now()
         # send the message to all connected clients
-        await asyncio.gather(*[client.send(message) for client in CONNECTED_CLIENTS])
+        await asyncio.gather(*[client.send(message) for client in list(CONNECTED_CLIENTS)], return_exceptions=True)
 
 async def handler(websocket):
     # Register new client
@@ -59,7 +59,7 @@ async def handler(websocket):
         print(f"Connection with {websocket.remote_address} closed: {e.code}")
     finally:
         # Unregister client upon disconnection
-        CONNECTED_CLIENTS.remove(websocket)
+        CONNECTED_CLIENTS.discard(websocket)
         print(f"Client disconnected. Total clients: {len(CONNECTED_CLIENTS)}")
 
 def restart_raspotify():
@@ -115,7 +115,7 @@ async def main():
     print('Resetting screen dimming on server start...')
     screenDimmer.set_dim_level(100)
     # Start the server on localhost port 8765
-    async with websockets.serve(handler, host, port, process_response=process_response):
+    async with websockets.serve(handler, host, port, process_response=process_response, ping_interval=20, ping_timeout=20):
         print(f"WebSocket server started and listening on ws://{host}:{port}")
         await asyncio.Future()  # Run forever
 

@@ -13,19 +13,20 @@ const styles = {
         }
     }),
     volumeControlBox: {
-        marginTop: '10px',
-        padding: '10px 10px',
-        diplay: 'flex',
+        display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
+        background: 'none',
+        boxShadow: 'none'
     },
     speedDial: {
+        zIndex: 5,
         position: 'absolute',
-        top: 20,
-        right: 22,
+        top: 0,
+        right: 15,
         '& .MuiButtonBase-root': {
-            width: '80px',
-            height: '80px',
+            width: '85px',
+            height: '85px',
             '& svg': {
                 width: '100%',
                 height: '100%'
@@ -41,13 +42,16 @@ const styles = {
         }
     },
     volumeControlItem: {
-        height: '55px',
         width: '60px',
-        diplay: 'flex',
+        display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontSize: '30px',
+        fontSize: '25px',
         fontWeight: 'bold',
+        '& svg': {
+            marginRight: '5px',
+            fontSize: '38px'
+        }
     }
 };
 

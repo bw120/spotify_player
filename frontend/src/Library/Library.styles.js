@@ -8,6 +8,9 @@ const styles = {
         justifyItems: 'center',
         height: '100%'
     },
+    toggleButtonGroup: {
+        marginBottom: '25px'
+    }
 };
 
 export default styles;

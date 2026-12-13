@@ -31,43 +31,44 @@ const getPlaybackState = async () =>
     return { code, status, error: error || code };
   });
 
-const startPlayback = async ({ deviceId, ...params } = {}) =>
+const startPlayback = async ({ deviceId = defaultDeviceId, ...params } = {}) =>
   await axios({
     method: "put",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/play`,
-    data: { device_id: deviceId, ...params },
+    params: { device_id: deviceId },
+    data: { ...params },
   }).catch(({ code, status, response: { data: { error } = {} } = {} }) => {
     return { code, status, error: error || code };
   });
 
-const pausePlayback = async (deviceId) =>
+const pausePlayback = async (deviceId = defaultDeviceId) =>
   await axios({
     method: "put",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/pause`,
-    params: deviceId && { device_id: deviceId },
+    params: { device_id: deviceId },
   }).catch(({ code, status, response: { data: { error } = {} } = {} }) => {
     return { code, status, error: error || code };
   });
 
-const skipToNext = async (deviceId) =>
+const skipToNext = async (deviceId = defaultDeviceId) =>
   await axios({
     method: "post",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/next`,
-    params: deviceId && { device_id: deviceId },
+    params: { device_id: deviceId },
   }).catch(({ code, status, response: { data: { error } = {} } = {} }) => {
     return { code, status, error: error || code };
   });
 
-const skipToPrevious = async (deviceId) =>
+const skipToPrevious = async (deviceId = defaultDeviceId) =>
   await axios({
     method: "post",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/previous`,
-    params: deviceId && { device_id: deviceId },
+    params: { device_id: deviceId },
   }).catch(({ code, status, response: { data: { error } = {} } = {} }) => {
     return { code, status, error: error || code };
   });
 
-const setRepeatMode = async (state, deviceId) =>
+const setRepeatMode = async (state, deviceId = defaultDeviceId) =>
   await axios({
     method: "put",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/repeat`,
@@ -76,7 +77,7 @@ const setRepeatMode = async (state, deviceId) =>
     return { code, status, error: error || code };
   });
 
-const setPlaybackPosition = async ({ position_ms, deviceId }) =>
+const setPlaybackPosition = async ({ position_ms, deviceId = defaultDeviceId } = {}) =>
   await axios({
     method: "put",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/seek`,
@@ -85,7 +86,7 @@ const setPlaybackPosition = async ({ position_ms, deviceId }) =>
     return { code, status, error: error || code };
   });
 
-const setPlaybackVolume = async (volumePercent, deviceId) =>
+const setPlaybackVolume = async (volumePercent, deviceId = defaultDeviceId) =>
   await axios({
     method: "put",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/volume`,
@@ -94,7 +95,7 @@ const setPlaybackVolume = async (volumePercent, deviceId) =>
     return { code, status, error: error || code };
   });
 
-const togglePlaybackShuffle = async (state, deviceId) =>
+const togglePlaybackShuffle = async (state, deviceId = defaultDeviceId) =>
   await axios({
     method: "put",
     url: `${SPOTIFY_API_PLAYER_BASE_URL}/shuffle`,

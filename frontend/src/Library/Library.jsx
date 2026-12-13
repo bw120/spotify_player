@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { ToggleButton, ToggleButtonGroup } from '@mui/material';
+import { Box, ToggleButton, ToggleButtonGroup } from '@mui/material';
 
 import TopPlaylists from "./UserPlayLists";
 import TopArtists from "./TopArtistsList";
@@ -8,7 +8,7 @@ import styles from './Library.styles';
 
 const Library = () => {
   const [selectedList, setSelectedList] = useState('topPlaylists');
-  const { libraryContainer} = styles;
+  const { libraryContainer, toggleButtonGroup} = styles;
 
   const handleChangeSelectedList = (event, newValue) => {
     setSelectedList(newValue);
@@ -21,6 +21,7 @@ const Library = () => {
   const PlayList = PlayListMap[selectedList];
   return (
     <div style={libraryContainer}>
+      <Box sx={toggleButtonGroup}>
       <ToggleButtonGroup
         value={selectedList}
         exclusive
@@ -31,6 +32,7 @@ const Library = () => {
         <ToggleButton value="topArtists" aria-label="Top Artists">Top Artists</ToggleButton>
 
       </ToggleButtonGroup>
+      </Box>
       <PlayList />
     </div>
   )

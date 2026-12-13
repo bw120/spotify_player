@@ -28,11 +28,11 @@ const theme = createTheme({
   typography: {
     fontFamily: 'Inter Tight, sans-serif',
     h1: {
-      fontSize: '2rem',
+      fontSize: '1.8rem',
       fontWeight: 500,
     },
     h2: {
-      fontSize: '1.5rem',
+      fontSize: '1.4rem',
       fontWeight: 400,
     },
     h3: {

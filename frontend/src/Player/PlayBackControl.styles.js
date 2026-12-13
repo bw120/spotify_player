@@ -6,10 +6,55 @@ const styles = {
         justifyContent: 'center',
         width: '100%',
         color: '#fff',
-        padding: '5px 0',
+        padding: 0,
+        position: 'relative',
+        height: '100%'
+    },
+    albumArtBox: {
+        position: 'absolute',
+        top: '-15px',
+        height: '480px',
+        '& img': {
+            height: '100%',
+            maskImage: 'linear-gradient(90deg,rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%)'
+        }
+    },
+    controlWrapper: {
+        zIndex: 1,
+        width: '100%',
+        padding: '15px 10px',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        '&::after': {
+            content: '""',
+            maskImage: 'linear-gradient(rgba(0, 0, 0, 0.01) 0%, rgba(0, 0, 0, .95) 65%)',
+            backgroundImage: 'url(/images/uuundulate.svg)',
+            backgroundSize: '110%',
+            backgroundPosition: 'center',
+            width: '100%',
+            height: '100%',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            zIndex: '-2'
+        },
+        '&::before': {
+            content: '""',
+            backgroundPosition: 'center',
+            background: 'linear-gradient(180deg, rgba(0, 0, 0, 0.01) 0%,  rgba(0, 0, 0, .70) 40%,rgba(0, 0, 0, .85) 60%)',
+            width: '100%',
+            height: '100%',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            zIndex: '-1'
+        }
     },
     trackInfoBox: ({ palette }) => ({
-        width: '90%',
+        width: '100%',
         flexDirection: 'column',
         display: 'flex',
         alignItems: 'center',
@@ -19,11 +64,15 @@ const styles = {
             marginBottom: '5px'
         },
         '& .track-details': {
-            textAlign: 'center',
-            maxWidth: '100%',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            maxWidth: '95%',
+            filter: 'drop-shadow(3px 3px 3px black)',
             '& h1, & h2': {
-                lineHeight: 1.2,
-                display: 'block',
+                maxWidth: '100%',
+                lineHeight: 1.7,
                 overflow: 'hidden',
                 whiteSpace: 'nowrap',
                 textOverflow: 'ellipsis'
@@ -41,12 +90,10 @@ const styles = {
         margin: '0',
         display: 'flex',
         alignItems: 'center',
+        justifyContent: 'center',
         '& button': {
             padding: 0
         }
-    },
-    playingExternal: {
-        margin: '0 0 50px 0',
     },
     sliderStyles: ({ palette, applyStyles }) => ({
         color: palette.primary.light,
@@ -75,7 +122,7 @@ const styles = {
         }
     }),
     playerIcons: ({ palette }) => ({
-        fontSize: '90px',
+        fontSize: '80px',
         color: palette.secondary.main,
     }),
     trackTiming: {

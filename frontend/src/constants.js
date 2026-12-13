@@ -1,7 +1,7 @@
 export const APP_SCREENS = {
-    SEARCH: 0,
-    LIBRARY: 1,
-    PLAYER: 2,
+    SEARCH: 'search',
+    LIBRARY: 'library',
+    PLAYER: 'player',
 }
 
 export const SPOTIFY_EVENTS = {

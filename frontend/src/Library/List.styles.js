@@ -16,14 +16,22 @@ const styles = {
     list: {
         width: '50%'
     },
-    listItem: {
+    listItem: ({ palette }) => ({
+        flex: '1',
         maxWidth: 250,
-        '& span': {
+        overflow: 'hidden',
+        whiteSpace: 'nowrap',
+        textOverflow: 'ellipsis',
+        '& .MuiListItemText-secondary': {
             overflow: 'hidden',
             whiteSpace: 'nowrap',
-            textOverflow: 'ellipsis'
+            textOverflow: 'ellipsis',
+            fontStyle: 'italic',
+            paddingLeft: '8px',
+            color: palette.primary.main
         }
-    },
+
+    }),
     paginationContainer: {
         justifyContent: "flex-end",
         alignItems: "center",

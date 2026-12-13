@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { ToggleButton, ToggleButtonGroup, Stack, Button, TextField } from '@mui/material';
+import { Box, ToggleButton, ToggleButtonGroup, Stack, Button, TextField } from '@mui/material';
 
 import { search as searchApi } from '../api/spotify/search';
 import SearchResultsList from './SearchResultsList';
+import styles from './Search.styles';
 
 const Search = () => {
+    const { searchContainer, searchForm } = styles;
     const allContentTypes = [
         "track",
         "artist",
@@ -27,19 +29,6 @@ const Search = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [searchResults, setSearchResults] = useState({});
     const [resultsPagination, setResultsPagination] = useState({});
-
-    const ITEM_HEIGHT = 48;
-    const ITEM_PADDING_TOP = 8;
-    const MenuProps = {
-        PaperProps: {
-            style: {
-                maxHeight: ITEM_HEIGHT * 4.5 + ITEM_PADDING_TOP,
-                width: 250,
-                backgroundColor: '#121212',
-                color: 'white',
-            },
-        },
-    };
 
     const handleChangeSelectedType = (event) => {
         const {
@@ -89,11 +78,10 @@ const Search = () => {
     };
 
     return (
-        <>
-            <form onSubmit={handleSubmit}>
-                <Stack direction="row" spacing={2} alignItems="center" sx={{ mb: 2 }}>
+        <Box sx={searchContainer}>
+            <form onSubmit={handleSubmit}  style={searchForm}>
+                <Stack direction="row" spacing={2} alignItems="center" sx={{mb: 2}}>
                     <TextField
-                        size="small"
                         id="Search-input"
                         label="Search"
                         value={searchQuery}
@@ -101,8 +89,8 @@ const Search = () => {
                         onChange={handleSearchChange}
                         autoComplete="off"
                     />
-                    <Button onClick={handleSubmit} type="submit" variant="contained">Search</Button>
-                    <Button onClick={clearForm} variant="outlined">Clear</Button>
+                    <Button size="large" onClick={handleSubmit} type="submit" variant="contained">Search</Button>
+                    <Button size="large" onClick={clearForm} variant="outlined">Clear</Button>
 
                 </Stack>
             </form>
@@ -110,6 +98,7 @@ const Search = () => {
                 <ToggleButtonGroup
                     value={selectedContentType}
                     exclusive
+                    size="large"
                     onChange={handleChangeSelectedType}
                     aria-label="Selected Content Type"
                 >
@@ -121,7 +110,7 @@ const Search = () => {
                 </ToggleButtonGroup>
             </Stack>
             <SearchResultsList changePage={handlePageChange} results={searchResults[selectedContentType]} contentType={selectedContentType} />
-        </>
+        </Box>
     );
 }
 

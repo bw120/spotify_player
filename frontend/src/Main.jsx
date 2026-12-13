@@ -1,10 +1,7 @@
 import { useEffect } from "react";
-import { Box, BottomNavigation, BottomNavigationAction } from "@mui/material";
-import MusicNoteIcon from '@mui/icons-material/MusicNote';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import PlaylistPlayRoundedIcon from '@mui/icons-material/PlaylistPlayRounded';
+import { Box } from "@mui/material";
 
-
+import NavigationMenu from './NavigationMenu';
 import { useAppContext } from "./AppContext";
 import { PlayerProvider } from "./Player/PlayerContext";
 import useDeviceEvents from "./Device/DeviceEvents";
@@ -22,8 +19,11 @@ const ScreenMap = {
 
 const Main = () => {
   const { selectedScreen, setSelectedScreen } = useAppContext();
-  const { bottomNav, containerStyles, contentScreenStyles } = styles;
-  const handleNavChange = (_e, value) => setSelectedScreen(value);
+  const { containerStyles, contentScreenStyles, menu, menuIcon } = styles;
+  const handleNavChange = ({ screen }) => (e) => {
+    e.preventDefault();
+    setSelectedScreen(screen);
+  }
   const SelectedScreen = ScreenMap[selectedScreen];
   const { sendMessage } = useDeviceEvents();
 
@@ -46,19 +46,8 @@ const Main = () => {
           <SelectedScreen />
         </PlayerProvider>
       </Box>
-      <BottomNavigation
-        showLabels
-        value={selectedScreen}
-        onChange={handleNavChange}
-        sx={bottomNav}
-      >
-        <BottomNavigationAction label="Search" icon={<SearchRoundedIcon />} />
-        <BottomNavigationAction
-          label="Music Library"
-          icon={<PlaylistPlayRoundedIcon />}
-        />
-        <BottomNavigationAction label="Music Player" icon={<MusicNoteIcon />} />
-      </BottomNavigation>
+
+      <NavigationMenu selectedScreen={selectedScreen} handleNavChange={handleNavChange} />
     </Box>
   );
 };

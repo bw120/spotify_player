@@ -5,16 +5,32 @@ const styles = {
     },
     contentScreenStyles: {
         position: 'relative',
-        paddingTop: '10px',
         width: '100%',
-        height: 'calc(100% - 60px)',
+        height: '100%',
         display: 'flex',
         justifyContent: 'flex-end',
         alignItems: 'center',
         flexDirection: 'column'
     },
-    bottomNav: {
-        height: 60
+    menu: { 
+        position: 'absolute', 
+        top: 20, 
+        left: 20,
+        '& button': {
+            width: '70px',
+            height: '70px'
+        }
+    },
+    menuIcon: {
+        '& svg': {
+            width: '70px',
+            height: '70px'
+        },
+        '&.MuiSpeedDialIcon-root':{
+            width: '70px',
+            height: '70px'
+
+        }
     }
 };
 

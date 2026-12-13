@@ -32,7 +32,7 @@ const PlayerProvider = ({ children }) => {
   const [playbackState, setPlaybackState] = useState({});
   const [loadingTrack, setLoadingTrack] = useState(true);
   const { messages } = usePlaybackEvents();
-  const { sendMessage: sendDeviceMessage } = useDeviceEvents();
+  const { messages: deviceMessages, sendMessage: sendDeviceMessage } = useDeviceEvents();
 
   const updateState = () => {
     getPlaybackState().then(({
@@ -64,7 +64,7 @@ const PlayerProvider = ({ children }) => {
           ...track,
           duration_ms: duration,
           name: name,
-          artists: artist_names,
+          artists: artist_names?.map(name => ({ name })),
           images: [{ height: 300, width: 300, url: album_cover_url }],
           show: {
             name,
@@ -100,7 +100,8 @@ const PlayerProvider = ({ children }) => {
   };
 
   const updatePlaybackState = (event) => {
-    if ([ACTIVE,
+    if ([
+      ACTIVE,
       INACTIVE,
       METADATA,
       WILL_PLAY,
@@ -109,8 +110,10 @@ const PlayerProvider = ({ children }) => {
       PAUSED,
       STOPPED,
       SEEK,
-      VOLUME,].includes(event)) {
+      VOLUME
+    ].includes(event)) {
       updateState();
+      console.log('update device')
       sendDeviceMessage(JSON.stringify({ event: 'wake', context: 'ui' }));
     }
   }
@@ -119,6 +122,7 @@ const PlayerProvider = ({ children }) => {
     updateState();
     updateDevices();
   }, []);
+  
 
   useEffect(() => {
     const { type: event, data } = messages?.at(-1) || {};

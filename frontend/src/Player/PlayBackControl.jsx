@@ -11,7 +11,7 @@ const PlayBackControl = () => {
     const [paused, setPaused] = useState(false);
     const debounceTimer = useRef(null);
     const playbackTimer = useRef(null);
-    const { sliderStyles, trackInfoBox, playerIcons, containerBox, controlBox, playingExternal, trackTiming } = styles;
+    const { sliderStyles, controlWrapper, albumArtBox, trackInfoBox, playerIcons, containerBox, controlBox, trackTiming } = styles;
 
     const { setLoadingTrack, loadingTrack, updateState, playbackState: {
         progress_ms,
@@ -108,7 +108,7 @@ const PlayBackControl = () => {
 
     return (
         <Box sx={containerBox}>
-            <Box sx={trackInfoBox}>
+            <Box sx={albumArtBox}>
                 {loadingTrack ? (
                     <Skeleton variant="rectangular" width={180} height={180} sx={{ marginRight: '10px' }} />
                 ) : (
@@ -116,56 +116,60 @@ const PlayBackControl = () => {
                         {itemArtUrl && <img src={itemArtUrl} alt={`Album: ${albumName}`} style={{ marginRight: 10 }} />}
                     </>
                 )}
-                <div className="track-details">
-                    {loadingTrack ?
-                        <>
-                            <Skeleton variant="text" width={275} height={38} style={{ margin: ['20px', 0] }} />
-                            <Skeleton variant="text" width={275} height={38} style={{ margin: ['20px', 0] }} />
-                        </>
-                        :
-                        <>
-                            <Typography variant="h1">{name}</Typography>
-                            <Typography variant="h2">{artists.map(({ name }) => name).join(', ') || episodeName}</Typography>
-                        </>}
-                </div>
             </Box>
-            <Box sx={controlBox}>
-                <IconButton onClick={handleSkipToPrevious} aria-label="previous song">
-                    <FastRewindRounded sx={playerIcons} />
-                </IconButton>
-                <IconButton
-                    aria-label={is_playing ? 'play' : 'pause'}
-                    onClick={togglePaused}
-                >
-                    {paused ? (
-                        <PlayArrowRounded sx={playerIcons} />
-                    ) : (
-                        <PauseRounded sx={playerIcons} />
-                    )}
-                </IconButton>
-                <IconButton onClick={handleSkipToNext} aria-label="next song">
-                    <FastForwardRounded sx={playerIcons} />
-                </IconButton>
+            <Box sx={controlWrapper} >
+                <Box sx={trackInfoBox}>
+                    <div className="track-details">
+                        {loadingTrack ?
+                            <>
+                                <Skeleton variant="text" width={275} height={38} style={{ margin: ['20px', 0] }} />
+                                <Skeleton variant="text" width={275} height={38} style={{ margin: ['20px', 0] }} />
+                            </>
+                            :
+                            <>
+                                <Typography variant="h1">{name}</Typography>
+                                <Typography variant="h2">{artists.map(({ name }) => name).join(', ') || episodeName}</Typography>
+                            </>}
+                    </div>
+                </Box>
+                <Box sx={controlBox}>
+                    <IconButton onClick={handleSkipToPrevious} aria-label="previous song">
+                        <FastRewindRounded sx={playerIcons} />
+                    </IconButton>
+                    <IconButton
+                        aria-label={is_playing ? 'play' : 'pause'}
+                        onClick={togglePaused}
+                    >
+                        {paused ? (
+                            <PlayArrowRounded sx={playerIcons} />
+                        ) : (
+                            <PauseRounded sx={playerIcons} />
+                        )}
+                    </IconButton>
+                    <IconButton onClick={handleSkipToNext} aria-label="next song">
+                        <FastForwardRounded sx={playerIcons} />
+                    </IconButton>
+                </Box>
+                <Slider
+                    aria-label="time-indicator"
+                    disabled={loadingTrack}
+                    size="small"
+                    value={position}
+                    min={0}
+                    step={1}
+                    sx={sliderStyles}
+                    max={duration_ms}
+                    onChange={handleSetPlayPosition}
+                    inputProps={{ inputMode: 'none' }}
+                />
+                <Box sx={trackTiming}>
+                    {!loadingTrack && <>
+                        <span>{convertMsToTimeString(Math.min(position, duration_ms))}</span>
+                        <span>-{convertMsToTimeString(Math.max(0, duration_ms - position))}</span>
+                    </>}
+                </Box>
             </Box>
-            <Slider
-                aria-label="time-indicator"
-                disabled={loadingTrack}
-                size="small"
-                value={position}
-                min={0}
-                step={1}
-                sx={sliderStyles}
-                max={duration_ms}
-                onChange={handleSetPlayPosition}
-                inputProps={{ inputMode: 'none' }}
-            />
-            <Box sx={trackTiming}>
-                {!loadingTrack && <>
-                    <span>{convertMsToTimeString(Math.min(position, duration_ms))}</span>
-                    <span>-{convertMsToTimeString(Math.max(0, duration_ms - position))}</span>
-                </>}
-            </Box>
-        </Box>
+        </Box >
     );
 }
 

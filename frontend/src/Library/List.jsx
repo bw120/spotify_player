@@ -56,7 +56,7 @@ const ListComponent = ({ items = [], total, itemsPerPage = 10, currentPage = 1, 
     return (<div style={listContainer}>
         <Stack sx={fullWidth} direction="row" spacing={2} justifyContent="space-between">
             <List dense sx={list}>
-                {firstHalfList.map(({ name, avatar, type, id, uri }, index) => (
+                {firstHalfList.map(({ name, description, avatar, type, id, uri }, index) => (
                     <Fragment key={id}>
                         <ListItem divider>
                             <ListItemButton
@@ -69,6 +69,11 @@ const ListComponent = ({ items = [], total, itemsPerPage = 10, currentPage = 1, 
                                 <ListItemText
                                     sx={listItem}
                                     primary={name}
+                                    slots={{
+                                        primary: 'span',
+                                        secondary: 'span'
+                                    }}
+                                    secondary={description}
                                 />
                             </ListItemButton>
                         </ListItem>
@@ -76,7 +81,7 @@ const ListComponent = ({ items = [], total, itemsPerPage = 10, currentPage = 1, 
                 ))}
             </List>
             <List dense sx={list}>
-                {secondHalfList.map(({ name, avatar, type, id, uri }, index) => (
+                {secondHalfList.map(({ name, description, avatar, type, id, uri }, index) => (
                     <Fragment key={id}>
                         <ListItem divider>
                             <ListItemButton
@@ -89,6 +94,11 @@ const ListComponent = ({ items = [], total, itemsPerPage = 10, currentPage = 1, 
                                 <ListItemText
                                     sx={listItem}
                                     primary={name}
+                                    slots={{
+                                        primary: 'span',
+                                        secondary: 'span'
+                                    }}
+                                    secondary={description}
                                 />
                             </ListItemButton>
                         </ListItem>
@@ -97,7 +107,7 @@ const ListComponent = ({ items = [], total, itemsPerPage = 10, currentPage = 1, 
             </List>
         </Stack>
         <Stack sx={paginationContainer}>
-            {items.length > 0 && <Pagination count={Math.ceil(total / itemsPerPage)} onChange={handlePaginationChange} variant="outlined" shape="rounded" />}
+            {items.length > 0 && <Pagination size="large" count={Math.ceil(total / itemsPerPage)} onChange={handlePaginationChange} variant="outlined" shape="rounded" />}
         </Stack>
     </div>
     )

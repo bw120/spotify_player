@@ -13,6 +13,8 @@ const scope = [
   "user-read-recently-played",
   "user-top-read",
   "app-remote-control",
+  "user-library-read",
+  "user-library-modify",
 ];
 
 const isDevelopment = process.env.NODE_ENV === 'development';
